@@ -82,3 +82,9 @@ body{text-transform:capitalize}input,select,textarea{text-transform:none}
 .group-menu-item.danger{color:#ff9b7a}
 .group-menu-item:active{background:#2a332c}
 
+/* Exercise combo chart */
+.trend-bar-volume{fill:#83c9bd;opacity:.82}
+.trend-line-strength{fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.trend-point-strength{fill:var(--lime);stroke:#101311;stroke-width:1.5}
+.trend-legend{fill:#c7d0c3;font:10px var(--mono)}
+
