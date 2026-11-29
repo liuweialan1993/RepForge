@@ -1,4 +1,5 @@
 const KEY='setlist-v1';
+const BACKUP_KEY='setlist-v1-backup';
 const IDLE_FINISH_MS=15*60*1000;
 const starter={workouts:[
  {id:'push-a',name:'Chest + Shoulders',exercises:[{name:'Incline Barbell Bench Press',sets:3,reps:0,weight:0},{name:'Flat Dumbbell Press',sets:3,reps:0,weight:0},{name:'Dumbbell Shoulder Press',sets:3,reps:0,weight:0},{name:'Lateral Raise',sets:3,reps:0,weight:0}]},
@@ -11,8 +12,8 @@ const starter={workouts:[
 const EXERCISE_RENAMES={'Close Lat Pulldown':'T-Bar Lat Pulldown','Medium Lat Pulldown':'Reverse Lat Pulldown','Pull-ups':'Pull-Ups','Bent-over Barbell Row':'Bent-Over Barbell Row','Chest-supported Row':'Chest-Supported Row','Bent-over Smith Machine Row':'Bent-Over Smith Machine Row','Single-arm Dumbbell Row':'Single-Arm Dumbbell Row','Bent-over Rear Delt Fly':'Bent-Over Rear Delt Fly','Straight-bar Pushdown':'Straight-Bar Pushdown'};
 function migrateExerciseNames(d){for(const [from,to] of Object.entries(EXERCISE_RENAMES)){const renameList=list=>{for(const item of list||[]){if(item&&item.name===from)item.name=to}};for(const w of d.workouts||[])renameList(w.exercises);for(const h of d.history||[])renameList(h.exercises);renameList(d.customExercises);if(d.activeSession)renameList(d.activeSession.exercises);if(d.lastWeights&&from in d.lastWeights){d.lastWeights[to]=d.lastWeights[from];delete d.lastWeights[from]}for(const group in d.exerciseOrder||{}){d.exerciseOrder[group]=(d.exerciseOrder[group]||[]).map(name=>name===from?to:name)}}}
 let data=load(),selectedWorkout=null,session=data.activeSession||null,timer=null,restTimer=null,autoFinishTimer=null,restDeadline=0,pendingPair=null,toastTimer=null,exerciseReorderMode=false;
-function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}'),d={...starter,...saved};if(!saved.restPreferenceVersion){d.restSeconds=50;d.restPreferenceVersion=1}d.workouts.forEach(w=>w.exercises.forEach(e=>{e.sets=4;e.reps=0}));migrateExerciseNames(d);return d}catch{const d=structuredClone(starter);d.workouts.forEach(w=>w.exercises.forEach(e=>{e.sets=4;e.reps=0}));migrateExerciseNames(d);return d}}
-function save(){data.activeSession=session?structuredClone(session):null;localStorage.setItem(KEY,JSON.stringify(data))}
+function load(){const readSaved=key=>{try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}catch{return null}},normalize=saved=>{const d={...starter,...saved};if(!saved.restPreferenceVersion){d.restSeconds=50;d.restPreferenceVersion=1}d.workouts.forEach(w=>w.exercises.forEach(e=>{e.sets=4;e.reps=0}));migrateExerciseNames(d);return d};try{let saved=readSaved(KEY);if(!saved||!Object.keys(saved).length)saved=readSaved(BACKUP_KEY)||{};return normalize(saved)}catch{try{const backup=readSaved(BACKUP_KEY);if(backup)return normalize(backup)}catch{}return normalize({})}}
+function save(){data.activeSession=session?structuredClone(session):null;const json=JSON.stringify(data);localStorage.setItem(KEY,json);try{localStorage.setItem(BACKUP_KEY,json)}catch{}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showToast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1900)}
