@@ -1,12 +1,12 @@
 let trendWeekOffset=0,trendRange=3;
-const trendNames={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',legs:'Legs'};
+const trendNames={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',legs:'Legs',lowerBack:'Lower Back'};
 const trendEl=id=>document.getElementById(id);
 function trendWeekStart(offset=0){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+offset*7);return d}
 function trendWeekHistory(offset=0){const start=trendWeekStart(offset),end=new Date(start);end.setDate(end.getDate()+7);return data.history.filter(h=>{const d=new Date(h.date);return !Number.isNaN(d.getTime())&&d>=start&&d<end})}
 function trendSetsIn(workout){return (workout.exercises||[]).reduce((n,e)=>n+(e.sets||[]).length,0)}
 function trendSvg(content,label,height=148){return `<svg class="trend-chart" viewBox="0 0 600 ${height}" role="img" aria-label="${esc(label)}">${content}</svg>`}
 function trendEmpty(message){return `<div class="trend-empty">${esc(message)}</div>`}
-function trendMapGroup(name){const normalized=name.trim().toLowerCase();if(normalized==='overhead cable tricep extension'||normalized==='overhead triceps extension')return 'triceps';for(const [group,names] of Object.entries(exerciseGroups)){if(names.some(n=>n.toLowerCase()===normalized))return group}return 'other'}
+function trendMapGroup(name){const normalized=name.trim().toLowerCase();if(normalized==='lower back extensions')return 'lowerBack';if(normalized==='overhead cable tricep extension'||normalized==='overhead triceps extension')return 'triceps';for(const [group,names] of Object.entries(exerciseGroups)){if(names.some(n=>n.toLowerCase()===normalized))return group}return 'other'}
 function renderTrendConsistency(){
  const Workouts=trendWeekHistory(trendWeekOffset),start=trendWeekStart(trendWeekOffset),end=new Date(start);end.setDate(end.getDate()+6);
  trendEl('trendsWeekLabel').textContent=`${start.toLocaleDateString(undefined,{month:'short',day:'numeric'})} – ${end.toLocaleDateString(undefined,{month:'short',day:'numeric'})}`;
