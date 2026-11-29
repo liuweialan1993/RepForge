@@ -88,3 +88,11 @@ body{text-transform:capitalize}input,select,textarea{text-transform:none}
 .trend-point-strength{fill:var(--lime);stroke:#101311;stroke-width:1.5}
 .trend-legend{fill:#c7d0c3;font:10px var(--mono)}
 
+/* Supabase sync settings */
+.sync-settings{margin-top:16px;padding:14px;background:#202720;border:1px solid #333d35;border-radius:12px}
+.sync-settings h3{font:600 16px var(--display);margin:0}
+.sync-status{color:var(--muted);font-size:12px;line-height:1.5;margin:12px 0 0}
+.sync-actions{display:flex;gap:9px;margin-top:12px}
+.sync-actions button{flex:1;border-radius:10px;padding:12px;border:1px solid #3a443c;background:#232b25;color:var(--text);font:600 13px var(--sans);cursor:pointer}
+.sync-actions button:last-child{background:var(--lime);border-color:var(--lime);color:#1c2418}
+
