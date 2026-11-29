@@ -95,4 +95,4 @@ body{text-transform:capitalize}input,select,textarea{text-transform:none}
 .sync-actions{display:flex;gap:9px;margin-top:12px}
 .sync-actions button{flex:1;border-radius:10px;padding:12px;border:1px solid #3a443c;background:#232b25;color:var(--text);font:600 13px var(--sans);cursor:pointer}
 .sync-actions button:last-child{background:var(--lime);border-color:var(--lime);color:#1c2418}
-
+.sync-restore{width:100%;margin-top:9px;border-radius:10px;padding:12px;border:1px solid #3a443c;background:#232b25;color:var(--text);font:600 13px var(--sans);cursor:pointer}
