@@ -23,7 +23,7 @@
       <div class="greeting"><p class="eyebrow" id="todayDate"></p><h1>What are we<br>training today?</h1></div>
       <article class="resume-workout-card" id="activeWorkoutCard" hidden><p class="eyebrow">WORKOUT IN PROGRESS</p><h2 id="activeWorkoutName"></h2><p id="activeWorkoutProgress"></p><button class="primary-button" id="resumeWorkoutButton">Resume Workout <span>↗</span></button></article>
       <div class="select-card" id="workoutSelectCard"><p class="eyebrow">BUILD TODAY’S SESSION</p><p>Choose a split, then pick the exercises you want to do.</p><button class="primary-button" id="startWorkoutButton">Select Workout <span>↗</span></button></div>
-      <div class="home-footer"><span class="tiny-dot"></span> <span id="homeStorageNote">Your log stays on this device</span></div>
+      <div class="home-stats"><article class="home-stat-card"><p class="eyebrow">THIS WEEK</p><div class="home-stat-row"><div><strong id="homeWeekWorkouts">0</strong><span>Workouts</span></div><div><strong id="homeWeekSets">0</strong><span>Sets</span></div></div><p id="homeLastWorkout">No Workouts Logged Yet</p></article><article class="home-stat-card"><p class="eyebrow">START BY BODY PART</p><div class="quick-start-grid" id="quickStartGrid"></div></article></div>
     </section>
 
     <section class="screen" id="sessionScreen">
@@ -36,6 +36,7 @@
 
     <section class="screen" id="historyScreen">
       <div class="greeting"><p class="eyebrow">YOUR WORK, OVER TIME</p><h1>Training<br>History.</h1></div>
+      <div class="history-sync-row"><button class="history-sync-button" id="historySyncButton">Sync Now</button><span id="historySyncStatus"></span></div>
       <div id="historyList" class="history-list"></div>
     </section>
 
